@@ -15,7 +15,7 @@
                 <div>
                     <label for="email" class="block text-xs text-slate-400 mb-1">{{ __('profile.email') }}</label>
                     <input id="email" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('email')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -24,7 +24,7 @@
                 <div>
                     <label for="password" class="block text-xs text-slate-400 mb-1">{{ __('profile.password') }}</label>
                     <input id="password" type="password" name="password" required autocomplete="new-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -33,7 +33,7 @@
                 <div>
                     <label for="password_confirmation" class="block text-xs text-slate-400 mb-1">{{ __('auth_pages.password_confirmation') }}</label>
                     <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password_confirmation')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror

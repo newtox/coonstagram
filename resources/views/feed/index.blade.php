@@ -28,7 +28,7 @@
                     @csrf
 
                     @if ($user->isAdmin())
-                        <select name="post_as" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white mb-3 focus:outline-none focus:border-purple-500">
+                        <select name="post_as" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white mb-3 focus:outline-hidden focus:border-purple-500">
                             <option value="">{{ __('feed.post_as_yourself') }}</option>
                             @foreach ($postableUsers as $character)
                                 <option value="{{ $character->id }}">{{ $character->display_name ?? $character->name }}</option>
@@ -37,7 +37,7 @@
                     @endif
 
                     <textarea name="body" rows="3" placeholder="{{ __('feed.whats_new') }}"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">{{ old('body') }}</textarea>
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-hidden focus:border-purple-500">{{ old('body') }}</textarea>
 
                     @error('body')
                         <p class="text-red-400 text-sm mt-1">{{ $message }}</p>

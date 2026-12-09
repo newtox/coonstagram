@@ -15,7 +15,7 @@
                 <div>
                     <label for="password" class="block text-xs text-slate-400 mb-1">{{ __('profile.password') }}</label>
                     <input id="password" type="password" name="password" required autocomplete="current-password" autofocus
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror

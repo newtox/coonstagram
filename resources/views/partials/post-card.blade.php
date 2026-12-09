@@ -99,7 +99,7 @@
             <form x-show="reporting" x-cloak method="POST" action="{{ route('posts.report', $post) }}" class="flex gap-2 mt-2">
                 @csrf
                 <input type="text" name="reason" placeholder="{{ __('feed.report_reason_placeholder') }}"
-                    class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500">
+                    class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-red-500">
                 <button type="submit" class="px-2 py-1 rounded-lg bg-red-900/40 text-red-400 hover:bg-red-900/70 text-xs transition">
                     {{ __('feed.report_submit') }}
                 </button>
@@ -122,7 +122,7 @@
                     @csrf
                     <input type="hidden" name="parent_id" value="{{ $comment->id }}">
                     <input type="text" name="body" placeholder="{{ __('feed.reply_placeholder') }}" required
-                        class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                        class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-purple-500">
                     <button type="submit" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs transition">{{ __('feed.reply') }}</button>
                 </form>
             @endauth
@@ -133,7 +133,7 @@
         <form @submit.prevent="submitComment($event)" method="POST" action="{{ route('comments.store', $post) }}" class="flex gap-2 mt-3">
             @csrf
             <input type="text" name="body" placeholder="{{ __('feed.write_comment') }}" required
-                class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-white placeholder-slate-500 focus:outline-hidden focus:border-purple-500">
             <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm transition">{{ __('feed.send') }}</button>
         </form>
     @else

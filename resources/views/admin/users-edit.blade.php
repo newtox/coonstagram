@@ -24,7 +24,7 @@
                 <div>
                     <label for="name" class="block text-xs text-slate-400 mb-1">{{ __('profile.name') }}</label>
                     <input id="name" type="text" name="name" value="{{ old('name', $targetUser->name) }}" required
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('name')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -33,7 +33,7 @@
                 <div>
                     <label for="username" class="block text-xs text-slate-400 mb-1">{{ __('profile.username') }}</label>
                     <input id="username" type="text" name="username" value="{{ old('username', $targetUser->username) }}" required
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('username')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -42,7 +42,7 @@
                 <div>
                     <label for="display_name" class="block text-xs text-slate-400 mb-1">{{ __('profile.display_name') }}</label>
                     <input id="display_name" type="text" name="display_name" value="{{ old('display_name', $targetUser->display_name) }}"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('display_name')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -51,7 +51,7 @@
                 <div>
                     <label for="title" class="block text-xs text-slate-400 mb-1">{{ __('profile.title_tagline') }}</label>
                     <input id="title" type="text" name="title" value="{{ old('title', $targetUser->title) }}"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('title')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -60,7 +60,7 @@
                 <div>
                     <label for="bio" class="block text-xs text-slate-400 mb-1">{{ __('profile.bio') }}</label>
                     <textarea id="bio" name="bio" rows="3"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">{{ old('bio', $targetUser->bio) }}</textarea>
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">{{ old('bio', $targetUser->bio) }}</textarea>
                     @error('bio')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -69,7 +69,7 @@
                 <div>
                     <label for="email" class="block text-xs text-slate-400 mb-1">{{ __('profile.email') }}</label>
                     <input id="email" type="email" name="email" value="{{ old('email', $targetUser->email) }}" required
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('email')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -79,7 +79,7 @@
                     <div>
                         <label for="password" class="block text-xs text-slate-400 mb-1">{{ __('admin.new_password_optional') }}</label>
                         <input id="password" type="password" name="password" autocomplete="new-password"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                         @error('password')
                             <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -88,7 +88,7 @@
                     <div>
                         <label for="password_confirmation" class="block text-xs text-slate-400 mb-1">{{ __('admin.confirm_new_password') }}</label>
                         <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password"
-                            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     </div>
                 </div>
 

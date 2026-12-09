@@ -19,7 +19,7 @@
                 <div>
                     <label for="email" class="block text-xs text-slate-400 mb-1">{{ __('profile.email') }}</label>
                     <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('email')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -28,14 +28,14 @@
                 <div>
                     <label for="password" class="block text-xs text-slate-400 mb-1">{{ __('profile.password') }}</label>
                     <input id="password" type="password" name="password" required autocomplete="current-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <label class="flex items-center gap-2 text-sm text-slate-400">
-                    <input type="checkbox" name="remember" class="rounded bg-slate-950 border-slate-700 text-purple-600 focus:ring-purple-500">
+                    <input type="checkbox" name="remember" class="rounded-sm bg-slate-950 border-slate-700 text-purple-600 focus:ring-purple-500">
                     {{ __('auth_pages.remember_me') }}
                 </label>
 

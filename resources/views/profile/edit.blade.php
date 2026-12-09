@@ -48,7 +48,7 @@
                 <div>
                     <label for="name" class="block text-xs text-slate-400 mb-1">{{ __('profile.name') }}</label>
                     <input id="name" type="text" name="name" value="{{ old('name', $user->name) }}" required
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('name')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -57,7 +57,7 @@
                 <div>
                     <label for="username" class="block text-xs text-slate-400 mb-1">{{ __('profile.username') }}</label>
                     <input id="username" type="text" name="username" value="{{ old('username', $user->username) }}" required
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('username')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -66,7 +66,7 @@
                 <div>
                     <label for="display_name" class="block text-xs text-slate-400 mb-1">{{ __('profile.display_name') }}</label>
                     <input id="display_name" type="text" name="display_name" value="{{ old('display_name', $user->display_name) }}"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('display_name')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -75,7 +75,7 @@
                 <div>
                     <label for="title" class="block text-xs text-slate-400 mb-1">{{ __('profile.title_tagline') }}</label>
                     <input id="title" type="text" name="title" value="{{ old('title', $user->title) }}"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('title')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -84,7 +84,7 @@
                 <div>
                     <label for="bio" class="block text-xs text-slate-400 mb-1">{{ __('profile.bio') }}</label>
                     <textarea id="bio" name="bio" rows="3"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">{{ old('bio', $user->bio) }}</textarea>
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">{{ old('bio', $user->bio) }}</textarea>
                     @error('bio')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -93,7 +93,7 @@
                 <div>
                     <label for="email" class="block text-xs text-slate-400 mb-1">{{ __('profile.email') }}</label>
                     <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('email')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -121,7 +121,7 @@
 
             <label for="locale" class="block text-xs text-slate-400 mb-1">{{ __('ui.select_language') }}</label>
             <select id="locale" onchange="window.location.href = this.value"
-                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                 <option value="{{ route('locale.switch', 'de') }}" {{ app()->getLocale() === 'de' ? 'selected' : '' }}>{{ __('ui.german') }}</option>
                 <option value="{{ route('locale.switch', 'en') }}" {{ app()->getLocale() === 'en' ? 'selected' : '' }}>{{ __('ui.english') }}</option>
             </select>
@@ -137,7 +137,7 @@
                 <div>
                     <label for="current_password" class="block text-xs text-slate-400 mb-1">{{ __('profile.current_password') }}</label>
                     <input id="current_password" type="password" name="current_password" autocomplete="current-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('current_password', 'updatePassword')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -146,7 +146,7 @@
                 <div>
                     <label for="password" class="block text-xs text-slate-400 mb-1">{{ __('profile.new_password') }}</label>
                     <input id="password" type="password" name="password" autocomplete="new-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password', 'updatePassword')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -155,7 +155,7 @@
                 <div>
                     <label for="password_confirmation" class="block text-xs text-slate-400 mb-1">{{ __('profile.confirm_new_password') }}</label>
                     <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password_confirmation', 'updatePassword')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror
@@ -178,7 +178,7 @@
                 <div>
                     <label for="delete_password" class="block text-xs text-slate-400 mb-1">{{ __('profile.password') }}</label>
                     <input id="delete_password" type="password" name="password" autocomplete="current-password"
-                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                        class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-hidden focus:border-purple-500">
                     @error('password', 'userDeletion')
                         <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                     @enderror

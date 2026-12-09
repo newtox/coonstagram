@@ -20,7 +20,7 @@
                             <p class="font-semibold">{{ $post->user->display_name ?? $post->user->name }}</p>
                             <p class="text-xs text-slate-500">&commat;{{ $post->user->username }} &middot; {{ $post->created_at->diffForHumans() }}</p>
                         </div>
-                        <span class="text-xs px-2 py-1 rounded bg-red-900/40 text-red-400">
+                        <span class="text-xs px-2 py-1 rounded-sm bg-red-900/40 text-red-400">
                             {{ $post->reports_count }} {{ __('admin.reports_count_label') }}
                         </span>
                     </div>

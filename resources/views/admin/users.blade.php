@@ -26,7 +26,7 @@
                             <p class="font-semibold flex items-center gap-2 truncate">
                                 {{ $targetUser->display_name ?? $targetUser->name }}
                                 @if ($targetUser->is_admin)
-                                    <span class="text-xs px-2 py-0.5 rounded bg-purple-600 text-white shrink-0">Admin</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-sm bg-purple-600 text-white shrink-0">Admin</span>
                                 @endif
                             </p>
                             <p class="text-xs text-slate-500 truncate">&commat;{{ $targetUser->username }}</p>
