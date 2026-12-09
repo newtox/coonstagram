@@ -18,11 +18,11 @@ Welcome to the **Coonstagram** repository! This is a Laravel-based social media 
 ## Overview
 
 - **Functionality**: A social feed with posts, likes, comments (with replies), follows, profiles, admin moderation, and multi-language support
-- **Technology**: Built with Laravel 12, Blade + Tailwind CSS, Alpine.js for interactivity, and a Nix flake for a reproducible dev environment
+- **Technology**: Built with Laravel 13, Blade + Tailwind CSS 4, Alpine.js for interactivity, and a Nix flake for a reproducible dev environment
 
 ## Features
 
-- Auth (register, login, password reset, email verification) via Laravel Breeze
+- Auth (register, login, password reset, email verification) with controllers based on Laravel Breeze
 - Feed with "For you" / "Following" filters, text and image posts
 - Likes, comments, and threaded replies — all AJAX-driven, no page reloads
 - Follow/unfollow, profile pages with follower/following lists in a modal
@@ -35,9 +35,9 @@ Welcome to the **Coonstagram** repository! This is a Laravel-based social media 
 
 ### Prerequisites
 
-- **PHP 8.4+**: Ensure PHP is installed with required extensions (`pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `bcmath`, `intl`, `fileinfo`)
+- **PHP 8.5**: Ensure PHP is installed with required extensions (`pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `bcmath`, `intl`, `fileinfo`, `gd`)
 - **Composer**: For PHP dependency management
-- **Node.js & NPM**: For frontend asset compilation
+- **Node.js 24 & NPM**: For frontend asset compilation
 - **MySQL/MariaDB**: For database management
 
 A [Nix flake](./flake.nix) is included if you prefer a reproducible dev shell (`nix develop`) instead of installing PHP/Node manually.
@@ -74,24 +74,31 @@ A [Nix flake](./flake.nix) is included if you prefer a reproducible dev shell (`
 ### Core Dependencies
 
 #### Backend (composer.json):
-- **Laravel Framework**: ^12.0
-- **Laravel Breeze**: Auth scaffolding
+- **Laravel Framework**: ^13.8
 - **Resend PHP**: Transactional email delivery
 
 #### Frontend (package.json):
-- **Tailwind CSS**: Utility-first styling
+- **Tailwind CSS 4**: Utility-first styling via `@tailwindcss/vite`
 - **Alpine.js**: Lightweight interactivity (modals, AJAX likes/comments, dropdowns)
-- **Vite**: Asset bundling
+- **Vite 8**: Asset bundling
 
 ### Usage
 
 - Access the application at `http://127.0.0.1:8000`
 - Log in with a seeded character account (e.g. `kyle_broflovski@southpark.test` / `password`) or the admin account (`you@southpark.test` / `password`)
 
+### Tests
+
+```bash
+php artisan test
+```
+
+The tests use an in-memory SQLite database, so no MySQL is needed for them.
+
 
 ## Deployment
 
-On every push to `main`, the GitHub Action in `.github/workflows/docker.yml` builds a Docker image and publishes it as `ghcr.io/newtox/coonstagram`.
+On every push to `main`, the GitHub Action in `.github/workflows/ci.yml` runs the tests first and then builds a Docker image and publishes it as `ghcr.io/newtox/coonstagram`.
 
 The server runs the image from `docker-compose.yml` as a Portainer stack:
 
