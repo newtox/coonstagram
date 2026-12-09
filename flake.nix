@@ -11,7 +11,7 @@
       let
         pkgs = import nixpkgs { inherit system; };
 
-        php = pkgs.php84.withExtensions ({ enabled, all }: enabled ++ (with all; [
+        php = pkgs.php85.withExtensions ({ enabled, all }: pkgs.lib.unique (enabled ++ (with all; [
           pdo_sqlite
           sqlite3
           mbstring
@@ -19,14 +19,15 @@
           bcmath
           intl
           fileinfo
-        ]));
+          gd
+        ])));
       in
       {
         devShells.default = pkgs.mkShell {
           buildInputs = [
             php
             php.packages.composer
-            pkgs.nodejs
+            pkgs.nodejs_24
             pkgs.sqlite
           ];
 
