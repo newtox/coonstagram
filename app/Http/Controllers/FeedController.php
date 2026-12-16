@@ -13,6 +13,8 @@ class FeedController extends Controller
     {
         $user = $request->user();
 
+        // The feed is public for guests, so the route can't use the verified middleware;
+        // logged-in users without a verified address are sent to the notice here instead.
         if ($user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
             return redirect()->route('verification.notice');
         }

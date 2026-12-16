@@ -33,6 +33,7 @@ class PostController extends Controller
 
         $authorId = $request->user()->id;
 
+        // Admins can post as any character account, see "post as" in the feed form.
         if ($request->user()->isAdmin() && $request->filled('post_as')) {
             $authorId = $data['post_as'];
         }
