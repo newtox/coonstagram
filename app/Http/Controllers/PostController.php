@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
+    /**
+     * Creates a post with text, an image or both.
+     * Admins can also post as another account, e.g. for a character.
+     */
     public function store(Request $request)
     {
         $rules = [
@@ -47,6 +51,9 @@ class PostController extends Controller
         return back()->with('status', 'Post erstellt!');
     }
 
+    /**
+     * Deletes the post and its image. Only the author or an admin may do this.
+     */
     public function destroy(Request $request, Post $post)
     {
         if ($post->user_id !== $request->user()->id && ! $request->user()->isAdmin()) {

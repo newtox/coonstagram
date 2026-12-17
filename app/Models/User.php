@@ -34,6 +34,9 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    /**
+     * The public URL of the avatar, or null if the user hasn't uploaded one.
+     */
     public function avatarUrl(): ?string
     {
         return $this->avatar_path ? asset('storage/' . $this->avatar_path) : null;
@@ -54,12 +57,18 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Like::class);
     }
 
+    /**
+     * The users this user follows.
+     */
     public function following()
     {
         return $this->belongsToMany(User::class, 'follows', 'follower_id', 'followed_id')
             ->withTimestamps();
     }
 
+    /**
+     * The users who follow this user.
+     */
     public function followers()
     {
         return $this->belongsToMany(User::class, 'follows', 'followed_id', 'follower_id')

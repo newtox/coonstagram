@@ -9,6 +9,11 @@ use Illuminate\Http\Request;
 
 class FeedController extends Controller
 {
+    /**
+     * Shows the feed, either all posts or only those of followed users.
+     * Guests can read it, logged-in users need a verified email address.
+     * For JavaScript requests it answers with the next page of posts for infinite scrolling.
+     */
     public function index(Request $request)
     {
         $user = $request->user();

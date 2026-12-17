@@ -19,6 +19,10 @@ class ProfileController extends Controller
         ]);
     }
 
+    /**
+     * Saves the user's own profile and replaces the avatar if a new one was uploaded.
+     * A changed email address has to be verified again.
+     */
     public function update(Request $request): RedirectResponse
     {
         $user = $request->user();
@@ -51,6 +55,9 @@ class ProfileController extends Controller
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 
+    /**
+     * Deletes the user's own account after asking for the password, and logs them out.
+     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [

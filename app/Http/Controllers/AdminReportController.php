@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 
 class AdminReportController extends Controller
 {
+    /**
+     * Lists the reported posts, the most reported first.
+     */
     public function index(Request $request)
     {
         $reportedPosts = Post::whereHas('reports')
@@ -21,6 +24,9 @@ class AdminReportController extends Controller
         ]);
     }
 
+    /**
+     * Removes all reports of the post and keeps the post.
+     */
     public function dismiss(Request $request, Post $post)
     {
         $post->reports()->delete();

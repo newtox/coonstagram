@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class LikeController extends Controller
 {
+    /**
+     * Likes the post or takes the like back.
+     * For JavaScript requests it answers with the new state and like count instead of redirecting.
+     */
     public function toggle(Request $request, Post $post)
     {
         $like = $post->likes()->where('user_id', $request->user()->id)->first();

@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class CommentController extends Controller
 {
+    /**
+     * Adds a comment to the post, or a reply if parent_id is set.
+     * For JavaScript requests it answers with the re-rendered post card, so the page can swap it in.
+     */
     public function store(Request $request, Post $post)
     {
         $data = $request->validate([

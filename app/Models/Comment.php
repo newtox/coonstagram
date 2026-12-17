@@ -18,6 +18,9 @@ class Comment extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * The direct replies to this comment.
+     */
     public function replies()
     {
         return $this->hasMany(Comment::class, 'parent_id');

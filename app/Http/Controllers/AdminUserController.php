@@ -27,6 +27,10 @@ class AdminUserController extends Controller
         ]);
     }
 
+    /**
+     * Lets an admin edit another account. The password is only changed if a new one is entered,
+     * and a changed email address has to be verified again.
+     */
     public function update(Request $request, User $targetUser)
     {
         $data = $request->validate([
@@ -69,6 +73,9 @@ class AdminUserController extends Controller
         return redirect()->route('admin.users.index')->with('status', __('admin.user_updated'));
     }
 
+    /**
+     * Gives the user admin rights or takes them away. Admins can't take their own rights away.
+     */
     public function toggleAdmin(Request $request, User $targetUser)
     {
         if ($targetUser->id === $request->user()->id) {
@@ -80,6 +87,9 @@ class AdminUserController extends Controller
         return back()->with('status', __('admin.user_rights_updated'));
     }
 
+    /**
+     * Deletes the account and its avatar. Admins can't delete their own account here.
+     */
     public function destroy(Request $request, User $targetUser)
     {
         if ($targetUser->id === $request->user()->id) {

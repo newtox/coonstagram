@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
+    /**
+     * Reports the post to the admins. Users can't report their own posts,
+     * and a second report by the same user is ignored.
+     */
     public function store(Request $request, Post $post)
     {
         if ($post->user_id === $request->user()->id) {

@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class UserProfileController extends Controller
 {
+    /**
+     * Shows a user's profile with their posts.
+     * For JavaScript requests it answers with the next page of posts for infinite scrolling.
+     */
     public function show(Request $request, User $user)
     {
         $authUser = $request->user();
@@ -44,6 +48,10 @@ class UserProfileController extends Controller
         ]);
     }
 
+    /**
+     * Lists the users who follow this user.
+     * For JavaScript requests it answers with just the list items.
+     */
     public function followers(Request $request, User $user)
     {
         $authUser = $request->user();
@@ -70,6 +78,10 @@ class UserProfileController extends Controller
         ]);
     }
 
+    /**
+     * Lists the users this user follows.
+     * For JavaScript requests it answers with just the list items.
+     */
     public function following(Request $request, User $user)
     {
         $authUser = $request->user();

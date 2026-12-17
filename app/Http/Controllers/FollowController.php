@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 
 class FollowController extends Controller
 {
+    /**
+     * Follows the user or unfollows them. Users can't follow themselves.
+     */
     public function toggle(Request $request, User $targetUser)
     {
         $user = $request->user();
