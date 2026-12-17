@@ -15,11 +15,6 @@ Welcome to the **Coonstagram** repository! This is a Laravel-based social media 
 
 > This is a non-commercial fan/learning project. South Park, its characters, and all related trademarks belong to their respective owners. No original assets, images, or dialogue from the show are included — character names are used purely as an homage.
 
-## Overview
-
-- **Functionality**: A social feed with posts, likes, comments (with replies), follows, profiles, admin moderation, and multi-language support
-- **Technology**: Built with Laravel 13, Blade + Tailwind CSS 4, Alpine.js for interactivity, and a Nix flake for a reproducible dev environment
-
 ## Features
 
 - Auth (register, login, password reset, email verification) with controllers based on Laravel Breeze
@@ -31,7 +26,11 @@ Welcome to the **Coonstagram** repository! This is a Laravel-based social media 
 - DE/EN language switcher covering UI text, validation, and auth messages
 - Custom-styled error pages (403/404/419/429/500)
 
-## How to Use
+## Stack
+
+Built with Laravel 13, Blade + Tailwind CSS 4, Alpine.js for interactivity, and a Nix flake for a reproducible dev environment
+
+## Local setup
 
 ### Prerequisites
 
@@ -95,7 +94,6 @@ php artisan test
 
 The tests use an in-memory SQLite database, so no MySQL is needed for them.
 
-
 ## Deployment
 
 On every push to `main`, the GitHub Action in `.github/workflows/ci.yml` runs the tests first and then builds a Docker image and publishes it as `ghcr.io/newtox/coonstagram`.
@@ -111,21 +109,25 @@ To update: push to `main`, wait for the action to finish, then use **Pull and re
 
 ## Contributing
 
-Want to improve Coonstagram? Here's how:
+Bug reports and ideas are welcome as issues. If you want to change something yourself:
 
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/your-feature`
-3. **Commit** your changes: `git commit -m 'Add: your feature'`
-4. **Push** to your branch: `git push origin feature/your-feature`
-5. Submit a **pull request**
+1. Fork the repository
+2. Create a branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m 'Add your feature'`
+4. Push the branch: `git push origin feature/your-feature`
+5. Open a pull request
+
+How to run it locally is described under [Local setup](#local-setup). For bigger changes, please open an issue first so we can talk about it.
 
 ## License
 
-This project's code is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)** License.
+This project is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)** License.
 
 - **License**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-By contributing, you agree that your contributions will be licensed under the same license. This license covers the code in this repository only — it does not grant any rights to South Park-related names, characters, or trademarks.
+By contributing, you agree that your contributions will be licensed under the same license.
+
+This license covers the code in this repository only — it does not grant any rights to South Park-related names, characters, or trademarks.
 
 ## Contact
 
