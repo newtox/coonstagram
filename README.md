@@ -105,6 +105,23 @@ The server runs the image from `docker-compose.yml` as a Portainer stack:
 - The app listens on `127.0.0.1:8092` behind Caddy (`reverse_proxy 127.0.0.1:8092`).
 - Migrations run automatically when the container starts.
 
+### Environment variables
+
+Set in the Portainer stack. `docker-compose.yml` already sets `APP_ENV`, `APP_DEBUG` and `SESSION_SECURE_COOKIE`.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `APP_KEY` | – | Required. Encrypts sessions and cookies, create it with `php artisan key:generate --show` |
+| `APP_URL` | – | Required. Public URL, used for links and uploaded files |
+| `APP_NAME` | `Laravel` | Site name in the title and in emails, e.g. `Coonstagram` |
+| `APP_LOCALE` | `de` | Language of the site |
+| `DB_CONNECTION` | `sqlite` | Database driver, set it to `mysql` |
+| `DB_HOST` / `DB_PORT` | `host.docker.internal` / `3306` | MySQL server |
+| `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | – | Database and its login |
+| `MAIL_MAILER` | `log` | Set to `resend` so emails for verifying the address and resetting the password are sent |
+| `RESEND_API_KEY` | – | API key from Resend |
+| `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | – | Sender of those emails |
+
 To update: push to `main`, wait for the action to finish, then use **Pull and redeploy** on the stack in Portainer.
 
 ## Contributing
