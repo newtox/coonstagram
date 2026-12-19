@@ -11,4 +11,10 @@ return [
     'error_419_text' => 'Your session expired. Please refresh the page.',
     'error_429_title' => 'Too many requests',
     'error_429_text' => 'Please wait a moment before trying again.',
+    'error_503_title' => 'Under maintenance',
+    'error_503_text' => 'Coonstagram is being updated. Check back in a few minutes.',
+    'error_413_title' => 'File too large',
+    'error_413_text' => 'The file is too large to upload. Please pick a smaller one.',
+    'error_4xx_title' => 'That didn\'t work',
+    'error_4xx_text' => 'The request couldn\'t be processed. Please go back and try again.',
 ];
